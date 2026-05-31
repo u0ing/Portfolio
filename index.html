@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Operations Portfolio | 김민서</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --g:#00ff88;--b:#00d4ff;--r:#ff4757;
+  --bg:#0a0a0f;--card:#111118;--card2:#1a1a24;
+  --t1:#e8e8e8;--t2:#888;--border:rgba(0,255,136,0.18)
+}
+html{scroll-behavior:smooth}
+body{font-family:'Courier New',monospace;background:var(--bg);color:var(--t1);overflow-x:hidden}
+#mc{position:fixed;top:0;left:0;z-index:0;opacity:.04;pointer-events:none}
+.scan{position:fixed;top:-2px;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,rgba(0,255,136,.07),transparent);animation:scan 9s linear infinite;pointer-events:none;z-index:9999}
+@keyframes scan{0%{top:-1%}100%{top:101%}}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(10,10,15,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem}
+.ni{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-size:1.1rem;color:var(--g);font-weight:700;letter-spacing:3px}.logo span{color:var(--b)}
+.nl{display:flex;gap:2rem;list-style:none}
+.nl a{color:var(--t2);text-decoration:none;font-size:.78rem;letter-spacing:1px;transition:color .25s}
+.nl a:hover,.nl a.active{color:var(--g)}
+.sbadge{display:flex;align-items:center;gap:.5rem;font-size:.72rem;color:var(--g)}
+.sdot{width:8px;height:8px;background:var(--g);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,255,136,.5)}50%{box-shadow:0 0 0 6px rgba(0,255,136,0)}}
+
+/* LAYOUT */
+section{position:relative;z-index:1}
+.wrap{max-width:1200px;margin:0 auto;padding:0 2rem}
+.sh{text-align:center;margin-bottom:3.5rem}
+.stag{font-size:.68rem;color:var(--g);letter-spacing:4px;margin-bottom:.8rem}
+.stitle{font-size:1.9rem;color:var(--t1)}.stitle span{color:var(--g)}
+.sline{width:50px;height:2px;background:linear-gradient(90deg,var(--g),var(--b));margin:1rem auto 0}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:62px;
+  background:linear-gradient(135deg,rgba(0,255,136,.025) 0%,rgba(0,212,255,.025) 100%)}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;width:100%}
+.hlabel{font-size:.7rem;color:var(--g);letter-spacing:4px;margin-bottom:1rem}
+.htitle{font-size:3.2rem;line-height:1.1;margin-bottom:1.4rem}
+.htitle .name{color:var(--g);display:block}
+.htitle .role{color:var(--b);font-size:1.3rem;display:block;margin-top:.5rem}
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%}
+.glitch::before{animation:g1 5s infinite;clip-path:polygon(0 0,100% 0,100% 35%,0 35%);color:var(--r)}
+.glitch::after{animation:g2 5s infinite;clip-path:polygon(0 65%,100% 65%,100% 100%,0 100%);color:var(--b)}
+@keyframes g1{0%,88%,100%{transform:translate(0);opacity:0}90%{transform:translate(-2px,-1px);opacity:.5}92%{transform:translate(2px,1px);opacity:.5}94%{transform:translate(-1px,0);opacity:.5}}
+@keyframes g2{0%,88%,100%{transform:translate(0);opacity:0}91%{transform:translate(2px,1px);opacity:.5}93%{transform:translate(-2px,-1px);opacity:.5}95%{transform:translate(1px,0);opacity:.5}}
+.twrap{display:flex;align-items:center;gap:.5rem;margin-bottom:1.8rem}
+.tpfx{color:var(--g)}
+#tt{color:var(--t1);font-size:.95rem}
+.cur{display:inline-block;width:2px;height:1.1em;background:var(--g);animation:blink 1s infinite;vertical-align:text-bottom}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.hdesc{color:var(--t2);line-height:1.85;margin-bottom:2rem;font-size:.88rem}
+.hbtns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{padding:.7rem 1.6rem;border:none;cursor:pointer;font-family:'Courier New',monospace;font-size:.82rem;letter-spacing:1px;transition:all .3s;text-decoration:none;display:inline-block}
+.btn-p{background:var(--g);color:#000;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.btn-p:hover{background:#00cc70;transform:translateY(-2px);box-shadow:0 0 20px rgba(0,255,136,.4)}
+.btn-s{background:transparent;color:var(--b);border:1px solid var(--b)}
+.btn-s:hover{background:rgba(0,212,255,.1);box-shadow:0 0 16px rgba(0,212,255,.2)}
+.scroll-ind{position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;color:var(--t2);font-size:.65rem;letter-spacing:2px;animation:bob 2s infinite}
+.scroll-arr{width:16px;height:16px;border-right:1px solid var(--g);border-bottom:1px solid var(--g);transform:rotate(45deg)}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+
+/* TERMINAL */
+.term{background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.th{background:var(--card2);padding:.55rem 1rem;display:flex;align-items:center;gap:.45rem}
+.td{width:10px;height:10px;border-radius:50%}
+.tb{padding:1.4rem;font-size:.78rem;line-height:1.9}
+.tl{display:flex;gap:.5rem}.tp{color:var(--g)}.tc{color:var(--b)}
+.to{color:var(--t2);padding-left:1rem}.ts{color:var(--g)}.tw{color:#ffa502}.tr{color:var(--r)}
+
+/* STATS */
+#stats{padding:3.5rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--card)}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;text-align:center}
+.si{padding:1.2rem}
+.sn{font-size:2.4rem;font-weight:700;color:var(--g);display:block}
+.sl{font-size:.68rem;color:var(--t2);letter-spacing:2px;margin-top:.4rem}
+
+/* ABOUT */
+#about{padding:5.5rem 0}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.atext p{color:var(--t2);line-height:1.9;margin-bottom:1.3rem;font-size:.88rem}
+.ahl{color:var(--g) !important}
+.irow{display:flex;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.83rem}
+.ilabel{color:var(--g);width:130px;flex-shrink:0}.ival{color:var(--t2)}
+.cbadges{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.3rem}
+.cbadge{padding:.25rem .7rem;border:1px solid var(--b);color:var(--b);font-size:.65rem;letter-spacing:1px}
+
+/* SKILLS */
+#skills{padding:5.5rem 0;background:var(--card)}
+.skillgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.scat{background:var(--card2);border:1px solid var(--border);padding:1.4rem}
+.scatttl{color:var(--g);font-size:.75rem;letter-spacing:2px;margin-bottom:1.3rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.skitem{margin-bottom:1.1rem}
+.skh{display:flex;justify-content:space-between;margin-bottom:.35rem;font-size:.78rem}
+.skn{color:var(--t1)}.skp{color:var(--g)}
+.skbar{height:3px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.skfill{position:absolute;top:0;left:0;height:100%;background:linear-gradient(90deg,var(--g),var(--b));width:0%;transition:width 1.4s ease}
+
+/* PROJECTS */
+#projects{padding:5.5rem 0}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem}
+.pcard{background:var(--card);border:1px solid var(--border);padding:1.4rem;position:relative;overflow:hidden;transition:all .3s}
+.pcard::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--g)}
+.pcard:hover{border-color:var(--g);transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,255,136,.09)}
+.pmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem}
+.ptype{font-size:.62rem;color:var(--b);letter-spacing:2px;border:1px solid rgba(0,212,255,.3);padding:.18rem .55rem}
+.sev{font-size:.62rem;padding:.18rem .55rem;letter-spacing:1px}
+.sev-c{color:var(--r);border:1px solid rgba(255,71,87,.4)}
+.sev-h{color:#ffa502;border:1px solid rgba(255,165,2,.4)}
+.sev-m{color:#eccc68;border:1px solid rgba(236,204,104,.4)}
+.ptitle{font-size:1rem;color:var(--t1);margin-bottom:.65rem}
+.pdesc{color:var(--t2);font-size:.78rem;line-height:1.75;margin-bottom:.9rem}
+.ptags{display:flex;flex-wrap:wrap;gap:.35rem}
+.ptag{font-size:.62rem;background:rgba(0,255,136,.08);color:var(--g);padding:.18rem .45rem;letter-spacing:.5px}
+.presult{margin-top:.9rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.05);font-size:.72rem;color:var(--g)}
+
+/* EXPERIENCE */
+#experience{padding:5.5rem 0;background:var(--card)}
+.tline{position:relative;padding-left:2rem}
+.tline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--g),transparent)}
+.titem{position:relative;margin-bottom:2.3rem;padding-left:2rem}
+.titem::before{content:'';position:absolute;left:-2rem;top:.4rem;width:8px;height:8px;background:var(--g);border-radius:50%;box-shadow:0 0 10px var(--g)}
+.tdate{font-size:.68rem;color:var(--b);letter-spacing:2px;margin-bottom:.35rem}
+.ttitle{font-size:1rem;color:var(--t1);margin-bottom:.2rem}
+.tco{font-size:.78rem;color:var(--g);margin-bottom:.65rem}
+.tdesc{font-size:.78rem;color:var(--t2);line-height:1.75;list-style:none}
+.tdesc li{margin-bottom:.2rem;padding-left:1rem;position:relative}
+.tdesc li::before{content:'>';position:absolute;left:0;color:var(--g)}
+
+/* CERTS */
+#certifications{padding:5.5rem 0}
+.certgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.certcard{background:var(--card);border:1px solid var(--border);padding:1.4rem;text-align:center;transition:all .3s;position:relative;overflow:hidden}
+.certcard::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(0,255,136,.05) 0%,transparent 60%);opacity:0;transition:opacity .3s}
+.certcard:hover{border-color:var(--g)}.certcard:hover::after{opacity:1}
+.ci{font-size:1.8rem;margin-bottom:.8rem}
+.cn{font-size:.95rem;color:var(--g);margin-bottom:.35rem}
+.ciu{font-size:.72rem;color:var(--t2);margin-bottom:.35rem}
+.cy{font-size:.68rem;color:var(--b);letter-spacing:2px}
+
+/* THREAT MAP */
+#threat-map{padding:5.5rem 0;background:var(--card)}
+.mapbox{background:var(--card2);border:1px solid var(--border);padding:1.8rem}
+.maphdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.3rem}
+.maptitle{font-size:.78rem;color:var(--g);letter-spacing:2px}
+.maplive{display:flex;align-items:center;gap:.4rem;font-size:.68rem;color:var(--r)}
+#tc{width:100%;height:280px;display:block;border:1px solid rgba(255,255,255,.04)}
+.tstats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.3rem}
+.tstat{text-align:center;padding:.9rem;background:var(--card);border:1px solid var(--border)}
+.tsn{font-size:1.4rem;color:var(--r);display:block}
+.tsl{font-size:.62rem;color:var(--t2);letter-spacing:1px;margin-top:.25rem}
+
+/* CONTACT */
+#contact{padding:5.5rem 0}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
+.cinfo h3{font-size:1.4rem;color:var(--t1);margin-bottom:.9rem}
+.cinfo p{color:var(--t2);line-height:1.85;font-size:.87rem;margin-bottom:1.8rem}
+.citem{display:flex;align-items:center;gap:.9rem;margin-bottom:.9rem;font-size:.83rem}
+.cion{width:34px;height:34px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--g);font-size:.85rem;flex-shrink:0}
+.cdet{color:var(--t2)}
+.cform{background:var(--card);border:1px solid var(--border);padding:1.8rem}
+.fg{margin-bottom:1.1rem}
+.fl{display:block;font-size:.68rem;color:var(--g);letter-spacing:2px;margin-bottom:.45rem}
+.fi,.fta{width:100%;background:var(--card2);border:1px solid var(--border);color:var(--t1);padding:.7rem;font-family:'Courier New',monospace;font-size:.83rem;transition:border-color .3s;outline:none}
+.fi:focus,.fta:focus{border-color:var(--g)}
+.fta{height:110px;resize:vertical}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:1.8rem 0;text-align:center;position:relative;z-index:1}
+.ft{font-size:.72rem;color:var(--t2)}.ft span{color:var(--g)}
+
+/* HEX BG */
+.hbg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='52'%3E%3Cpath d='M15 0L45 0L60 26L45 52L15 52L0 26Z' fill='none' stroke='rgba(0,255,136,0.045)' stroke-width='1'/%3E%3C/svg%3E");background-size:60px 52px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hgrid,.agrid,.cgrid{grid-template-columns:1fr}
+  .htitle{font-size:2.4rem}
+  .sgrid,.skillgrid,.certgrid{grid-template-columns:repeat(2,1fr)}
+  .pgrid{grid-template-columns:1fr}
+  .tstats{grid-template-columns:repeat(2,1fr)}
+  .nl{display:none}
+}
+@media(max-width:520px){
+  .sgrid,.skillgrid,.certgrid,.tstats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="scan"></div>
+<canvas id="mc"></canvas>
+
+<nav>
+  <div class="ni">
+    <div class="logo">SEC<span>_</span>OPS</div>
+    <ul class="nl">
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#skills">SKILLS</a></li>
+      <li><a href="#projects">CASES</a></li>
+      <li><a href="#experience">EXPERIENCE</a></li>
+      <li><a href="#certifications">CERTS</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+    <div class="sbadge"><div class="sdot"></div>SYSTEM ONLINE</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="hbg">
+  <div class="wrap">
+    <div class="hgrid">
+      <div>
+        <p class="hlabel">// SECURITY OPERATIONS CENTER</p>
+        <h1 class="htitle">
+          <span class="glitch" data-text="KIM MINSEO">KIM MINSEO</span>
+          <span class="name">김 민 서</span>
+          <span class="role">Security Analyst &amp; Threat Hunter</span>
+        </h1>
+        <div class="twrap">
+          <span class="tpfx">$&nbsp;</span>
+          <span id="tt"></span>
+          <span class="cur"></span>
+        </div>
+        <p class="hdesc">5년 이상의 보안 관제 및 침해사고 대응 경험을 보유한 보안 전문가입니다.<br>SIEM 운영, 위협 헌팅, 취약점 분석을 통해 조직의 사이버 보안 태세를 강화합니다.</p>
+        <div class="hbtns">
+          <a href="#projects" class="btn btn-p">VIEW CASES</a>
+          <a href="#contact" class="btn btn-s">CONTACT ME</a>
+        </div>
+      </div>
+      <div class="term">
+        <div class="th">
+          <div class="td" style="background:#ff5f56"></div>
+          <div class="td" style="background:#ffbd2e"></div>
+          <div class="td" style="background:#27c93f"></div>
+          <span style="margin-left:.5rem;font-size:.68rem;color:#666">soc@terminal:~</span>
+        </div>
+        <div class="tb">
+          <div class="tl"><span class="tp">$</span><span class="tc">whoami</span></div>
+          <div class="to ts">김민서 | Senior Security Analyst | SOC L3</div>
+          <br>
+          <div class="tl"><span class="tp">$</span><span class="tc">cat skills.txt</span></div>
+          <div class="to">SIEM/SOAR : Splunk, QRadar, Elastic, Sentinel</div>
+          <div class="to">EDR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: CrowdStrike, Carbon Black</div>
+          <div class="to">Network&nbsp; : Wireshark, Zeek, Suricata</div>
+          <div class="to">Threat&nbsp;&nbsp; : MITRE ATT&amp;CK, STIX/TAXII</div>
+          <br>
+          <div class="tl"><span class="tp">$</span><span class="tc">./check_threats.sh</span></div>
+          <div class="to tr">[ALERT] 3 Critical threats detected</div>
+          <div class="to tw">[WARN]&nbsp; 12 Suspicious activities</div>
+          <div class="to ts">[INFO]&nbsp; All systems under monitoring</div>
+          <br>
+          <div class="tl"><span class="tp">$</span><span class="tc" id="tcur">_</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind"><span>SCROLL</span><div class="scroll-arr"></div></div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="wrap">
+    <div class="sgrid">
+      <div class="si"><span class="sn" data-target="2847">0</span><div class="sl">THREATS NEUTRALIZED</div></div>
+      <div class="si"><span class="sn" data-target="156">0</span><div class="sl">INCIDENTS RESOLVED</div></div>
+      <div class="si"><span class="sn" data-target="5">0</span><div class="sl">YEARS EXPERIENCE</div></div>
+      <div class="si"><span class="sn" data-target="99">0</span><div class="sl">% UPTIME SLA</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sh">
+      <p class="stag">// ABOUT ME</p>
+      <h2 class="stitle">보안 <span>전문가</span> 프로필</h2>
+      <div class="sline"></div>
+    </div>
+    <div class="agrid">
+      <div class="atext">
+        <p>저는 <span class="ahl">5년 이상의 보안 관제 경험</span>을 보유한 사이버 보안 전문가입니다. 금융, 의료, 공공 분야의 대규모 인프라에서 보안 위협을 탐지하고 대응해왔습니다.</p>
+        <p>MITRE ATT&amp;CK 프레임워크 기반의 위협 헌팅과 침해사고 대응(IR)을 전문으로 하며, <span class="ahl">Splunk, QRadar, Elastic Stack</span>을 활용한 SIEM 구축 및 운영 경험이 풍부합니다.</p>
+        <p>보안 자동화(SOAR)와 위협 인텔리전스를 결합하여 평균 탐지 시간(MTTD)을 <span class="ahl">67% 단축</span>하고 평균 대응 시간(MTTR)을 <span class="ahl">45% 개선</span>한 실적을 보유하고 있습니다.</p>
+        <div class="cbadges">
+          <span class="cbadge">CISSP</span>
+          <span class="cbadge">CEH</span>
+          <span class="cbadge">Security+</span>
+          <span class="cbadge">GCIH</span>
+          <span class="cbadge">Splunk Admin</span>
+          <span class="cbadge">정보보안기사</span>
+        </div>
+      </div>
+      <div>
+        <div class="irow"><span class="ilabel">NAME</span><span class="ival">김 민 서 (Kim Minseo)</span></div>
+        <div class="irow"><span class="ilabel">ROLE</span><span class="ival">Senior Security Analyst / SOC L3</span></div>
+        <div class="irow"><span class="ilabel">LOCATION</span><span class="ival">Seoul, South Korea</span></div>
+        <div class="irow"><span class="ilabel">EXPERIENCE</span><span class="ival">5+ Years in Cybersecurity</span></div>
+        <div class="irow"><span class="ilabel">FOCUS</span><span class="ival">SOC · Threat Hunting · IR · SIEM</span></div>
+        <div class="irow"><span class="ilabel">LANGUAGES</span><span class="ival">Korean, English, Python, KQL</span></div>
+        <div class="irow"><span class="ilabel">STATUS</span><span class="ival" style="color:var(--g)">● Open to Opportunities</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sh">
+      <p class="stag">// TECHNICAL SKILLS</p>
+      <h2 class="stitle">기술 <span>스택</span></h2>
+      <div class="sline"></div>
+    </div>
+    <div class="skillgrid">
+      <div class="scat">
+        <div class="scatttl">SIEM / MONITORING</div>
+        <div class="skitem"><div class="skh"><span class="skn">Splunk Enterprise</span><span class="skp">92%</span></div><div class="skbar"><div class="skfill" data-w="92"></div></div></div>
+        <div class="skitem"><div class="skh"><span class="skn">IBM QRadar</span><span class="skp">85%</span></div><div class="skbar"><div class="skfill" data-w="85"></div></div></div>
+        <div class="skitem"><div class="skh"><span class="skn">Elastic Security</span><span class="skp">88%</span></div><div class="skbar"><div class="skfill" data-w="88"></div></div></div>
+        <div class="skitem"><div class="skh"><span class="skn">Microsoft Sentinel</span><span class="skp">80%</span></div><div class="skbar"><div class="skfill" data-w="80"></div></div></div>
+      </div>
+      <div class="scat">
+        <div class="scatttl">THREAT HUNTING / IR</div>
+        <div class="skitem"><div class="skh"><span class="skn">MITRE ATT&amp;CK</span><span class="skp">90%</span></div><div class="skbar"><div class="skfill" data-w="90"></div></div></div>
+        <div class="skitem"><div class="skh"><span class="skn">Incident Response</span><span class="skp">93%</span></div><div class="skbar"><div class="skfill" data-w="93"></div></div></div>
+        <div class="skitem"><div class="skh"><span class="skn">Digital Forensics</span><span class="skp">82%</span></div><div class="skbar"><div class="skfill" data-w="82"></div></div></div>
+        <div class="skitem"><div class="skh"><span class="skn">Malware Analysis</span><span class="skp">75%</span></div><div class="skbar"><div class="skfill" data-w="75"></div></div></div>
+      </div>
+      <div class="scat">
+        <div class="scatttl">TOOLS / SCRIPTING</div>
+        <div class="skitem"><div class="skh"><span class="skn">Wireshark / tcpdump</span><span class="skp">87%</span></div><div class="skbar"><div class="skfill" data-w="87"></div></div></div>
+        <div class="skitem"><div class="skh"><span class="skn">Python / Scripting</span><span class="skp">78%</span></div><div class="skbar"><div class="skfill" data-w="78"></div></div></div>
+        <div class="skitem"><div class="skh"><span class="skn">CrowdStrike Falcon</span><span class="skp">86%</span></div><div class="skbar"><div class="skfill" data-w="86"></div></div></div>
+        <div class="skitem"><div class="skh"><span class="skn">Nmap / Nessus</span><span class="skp">83%</span></div><div class="skbar"><div class="skfill" data-w="83"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS / CASES -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sh">
+      <p class="stag">// CASE STUDIES</p>
+      <h2 class="stitle">주요 <span>사례</span></h2>
+      <div class="sline"></div>
+    </div>
+    <div class="pgrid">
+
+      <div class="pcard">
+        <div class="pmeta"><span class="ptype">APT INVESTIGATION</span><span class="sev sev-c">CRITICAL</span></div>
+        <h3 class="ptitle">금융기관 APT 공격 탐지 및 차단</h3>
+        <p class="pdesc">국내 주요 금융기관을 타겟으로 한 APT 그룹의 스피어피싱 캠페인 탐지. Cobalt Strike 비콘 트래픽 패턴 분석 및 C2 인프라 역추적을 통해 데이터 유출 시도를 사전 차단하였습니다.</p>
+        <div class="ptags"><span class="ptag">APT</span><span class="ptag">Cobalt Strike</span><span class="ptag">MITRE ATT&CK</span><span class="ptag">Threat Intel</span><span class="ptag">C2 Analysis</span></div>
+        <div class="presult">✓ 침투 성공 전 조기 탐지 | 피해 규모: 0원 | 대응 시간: 47분</div>
+      </div>
+
+      <div class="pcard">
+        <div class="pmeta"><span class="ptype">RANSOMWARE RESPONSE</span><span class="sev sev-c">CRITICAL</span></div>
+        <h3 class="ptitle">랜섬웨어 감염 대응 및 복구</h3>
+        <p class="pdesc">제조업체 내부망 랜섬웨어(LockBit 3.0) 감염 사고 대응. 초기 침투 경로 분석(VPN 취약점), 측면 이동 경로 추적, 백업 시스템 활용 업무 복구를 72시간 내 완료하였습니다.</p>
+        <div class="ptags"><span class="ptag">LockBit 3.0</span><span class="ptag">Ransomware</span><span class="ptag">VPN CVE</span><span class="ptag">Forensics</span><span class="ptag">Recovery</span></div>
+        <div class="presult">✓ 72시간 내 업무 복구 | 감염 호스트 격리 | 재발 방지 체계 구축</div>
+      </div>
+
+      <div class="pcard">
+        <div class="pmeta"><span class="ptype">SIEM OPTIMIZATION</span><span class="sev sev-h">HIGH</span></div>
+        <h3 class="ptitle">SIEM 탐지 규칙 최적화 프로젝트</h3>
+        <p class="pdesc">일 평균 50만 건 이상의 이벤트를 처리하는 Splunk 환경에서 오탐율 43% 감소 및 탐지 정확도 향상. KQL 기반 UEBA 규칙 67개 신규 작성 및 튜닝 완료.</p>
+        <div class="ptags"><span class="ptag">Splunk</span><span class="ptag">UEBA</span><span class="ptag">KQL</span><span class="ptag">Rule Tuning</span><span class="ptag">False Positive</span></div>
+        <div class="presult">✓ 오탐 43% 감소 | 탐지 규칙 67개 추가 | MTTD 67% 단축</div>
+      </div>
+
+      <div class="pcard">
+        <div class="pmeta"><span class="ptype">SUPPLY CHAIN ATTACK</span><span class="sev sev-c">CRITICAL</span></div>
+        <h3 class="ptitle">소프트웨어 공급망 공격 탐지</h3>
+        <p class="pdesc">SolarWinds 유형 공급망 공격 위협 행위자 탐지. 업데이트 서버에서 배포된 악성 DLL 변조를 Endpoint 로그 상관분석으로 조기 발견하고 확산을 차단하였습니다.</p>
+        <div class="ptags"><span class="ptag">Supply Chain</span><span class="ptag">DLL Injection</span><span class="ptag">EDR</span><span class="ptag">Correlation</span><span class="ptag">IOC</span></div>
+        <div class="presult">✓ 3개 호스트 감염 후 차단 | 영향 범위 제한 | TTP 문서화 완료</div>
+      </div>
+
+      <div class="pcard">
+        <div class="pmeta"><span class="ptype">SOAR AUTOMATION</span><span class="sev sev-m">MEDIUM</span></div>
+        <h3 class="ptitle">SOAR 플레이북 자동화 구축</h3>
+        <p class="pdesc">반복적인 보안 알림 대응을 자동화하는 SOAR 플레이북 30개 개발. IP 차단, 계정 격리, 티켓 생성, 알림 발송 자동화로 1차 대응 시간을 23분→4분으로 단축하였습니다.</p>
+        <div class="ptags"><span class="ptag">SOAR</span><span class="ptag">Automation</span><span class="ptag">Python</span><span class="ptag">Playbook</span><span class="ptag">API Integration</span></div>
+        <div class="presult">✓ MTTR 83% 단축 | 플레이북 30개 | 연간 운영 비용 절감</div>
+      </div>
+
+      <div class="pcard">
+        <div class="pmeta"><span class="ptype">VULNERABILITY MGMT</span><span class="sev sev-h">HIGH</span></div>
+        <h3 class="ptitle">전사 취약점 관리 체계 구축</h3>
+        <p class="pdesc">3,000개 이상의 자산을 대상으로 한 취약점 관리 프로그램 설계 및 운영. Nessus 기반 정기 스캔, 위험도별 패치 일정 관리, 취약점 트래킹 대시보드 구축.</p>
+        <div class="ptags"><span class="ptag">Nessus</span><span class="ptag">VA/PT</span><span class="ptag">Patch Mgmt</span><span class="ptag">Risk Assessment</span><span class="ptag">Dashboard</span></div>
+        <div class="presult">✓ Critical 취약점 90% 감소 | 3,000+ 자산 관리 | SLA 준수율 98%</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sh">
+      <p class="stag">// WORK EXPERIENCE</p>
+      <h2 class="stitle">경력 <span>사항</span></h2>
+      <div class="sline"></div>
+    </div>
+    <div class="tline">
+      <div class="titem">
+        <div class="tdate">2023.01 — PRESENT</div>
+        <h3 class="ttitle">Senior Security Analyst (SOC L3)</h3>
+        <div class="tco">● 한국사이버보안㈜ | KCSI Corp</div>
+        <ul class="tdesc">
+          <li>금융·공공 분야 대상 24/7 보안 관제 운영 및 고도화</li>
+          <li>APT 공격 위협 헌팅 및 침해사고 분석·대응 총괄</li>
+          <li>SIEM 탐지 규칙 개발 및 오탐률 43% 감소 달성</li>
+          <li>SOAR 자동화 플레이북 30개 개발로 MTTR 83% 단축</li>
+          <li>주니어 분석가 5명 멘토링 및 교육 프로그램 운영</li>
+        </ul>
+      </div>
+      <div class="titem">
+        <div class="tdate">2021.03 — 2022.12</div>
+        <h3 class="ttitle">Security Analyst (SOC L2)</h3>
+        <div class="tco">● 시큐리티원㈜ | SecurityOne Corp</div>
+        <ul class="tdesc">
+          <li>일 평균 50만 건 이상의 보안 이벤트 모니터링 및 분석</li>
+          <li>네트워크 침입 탐지 및 이상 트래픽 분석</li>
+          <li>취약점 관리 프로그램 운영 (3,000+ 자산)</li>
+          <li>정기 침투 테스트 지원 및 보안 보고서 작성</li>
+        </ul>
+      </div>
+      <div class="titem">
+        <div class="tdate">2019.07 — 2021.02</div>
+        <h3 class="ttitle">Junior Security Analyst (SOC L1)</h3>
+        <div class="tco">● 에스넷시스템㈜ | S-NET Systems</div>
+        <ul class="tdesc">
+          <li>보안 경보 1차 분류 및 에스컬레이션</li>
+          <li>방화벽, IDS/IPS 운영 및 정책 관리</li>
+          <li>악성코드 분석 및 IOC 추출 기초 업무</li>
+          <li>보안 취약점 스캔 및 패치 관리 지원</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="hbg">
+  <div class="wrap">
+    <div class="sh">
+      <p class="stag">// CERTIFICATIONS</p>
+      <h2 class="stitle">자격증 및 <span>교육</span></h2>
+      <div class="sline"></div>
+    </div>
+    <div class="certgrid">
+      <div class="certcard"><div class="ci">🛡️</div><div class="cn">CISSP</div><div class="ciu">ISC² — Certified Information Systems Security Professional</div><div class="cy">2023</div></div>
+      <div class="certcard"><div class="ci">🔍</div><div class="cn">CEH</div><div class="ciu">EC-Council — Certified Ethical Hacker</div><div class="cy">2022</div></div>
+      <div class="certcard"><div class="ci">🏆</div><div class="cn">GCIH</div><div class="ciu">GIAC — Certified Incident Handler</div><div class="cy">2022</div></div>
+      <div class="certcard"><div class="ci">🔐</div><div class="cn">Security+</div><div class="ciu">CompTIA — Security+ (SY0-701)</div><div class="cy">2021</div></div>
+      <div class="certcard"><div class="ci">📊</div><div class="cn">Splunk Certified Admin</div><div class="ciu">Splunk — Enterprise Certified Admin</div><div class="cy">2021</div></div>
+      <div class="certcard"><div class="ci">🎓</div><div class="cn">정보보안기사</div><div class="ciu">KISA — 국가기술자격</div><div class="cy">2019</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- THREAT MAP -->
+<section id="threat-map">
+  <div class="wrap">
+    <div class="sh">
+      <p class="stag">// LIVE MONITORING</p>
+      <h2 class="stitle">실시간 <span>위협 현황</span></h2>
+      <div class="sline"></div>
+    </div>
+    <div class="mapbox">
+      <div class="maphdr">
+        <span class="maptitle">THREAT ACTIVITY MONITOR</span>
+        <span class="maplive"><span class="sdot" style="background:var(--r)"></span>LIVE</span>
+      </div>
+      <canvas id="tc"></canvas>
+      <div class="tstats">
+        <div class="tstat"><span class="tsn" id="ts1">1,247</span><div class="tsl">BLOCKED TODAY</div></div>
+        <div class="tstat"><span class="tsn" id="ts2" style="color:#ffa502">89</span><div class="tsl">PORT SCANS</div></div>
+        <div class="tstat"><span class="tsn" id="ts3">12</span><div class="tsl">MALWARE DETECTED</div></div>
+        <div class="tstat"><span class="tsn" id="ts4" style="color:var(--b)">456</span><div class="tsl">AUTH FAILURES</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sh">
+      <p class="stag">// CONTACT</p>
+      <h2 class="stitle">연락처 및 <span>협업</span></h2>
+      <div class="sline"></div>
+    </div>
+    <div class="cgrid">
+      <div class="cinfo">
+        <h3>함께 보안을 강화해요</h3>
+        <p>보안 컨설팅, 침해사고 대응, SIEM 구축, 또는 채용 관련 문의가 있으시면 언제든지 연락 주세요. 빠른 시일 내에 답변드리겠습니다.</p>
+        <div class="citem"><div class="cion">@</div><span class="cdet">kim.minseo@secops.kr</span></div>
+        <div class="citem"><div class="cion">☎</div><span class="cdet">+82-10-XXXX-XXXX</span></div>
+        <div class="citem"><div class="cion">⌂</div><span class="cdet">Seoul, South Korea (Remote Available)</span></div>
+        <div class="citem"><div class="cion">in</div><span class="cdet">linkedin.com/in/kim-minseo-security</span></div>
+        <div class="citem"><div class="cion">GH</div><span class="cdet">github.com/km-security</span></div>
+      </div>
+      <div class="cform">
+        <div class="fg"><label class="fl">NAME</label><input type="text" class="fi" placeholder="Your name"></div>
+        <div class="fg"><label class="fl">EMAIL</label><input type="email" class="fi" placeholder="your@email.com"></div>
+        <div class="fg"><label class="fl">SUBJECT</label><input type="text" class="fi" placeholder="Subject"></div>
+        <div class="fg"><label class="fl">MESSAGE</label><textarea class="fta" placeholder="Your message..."></textarea></div>
+        <button class="btn btn-p" onclick="sendMsg()" style="width:100%;text-align:center;display:block">SEND MESSAGE</button>
+        <p id="fmsg" style="margin-top:.7rem;font-size:.72rem;color:var(--g);display:none;text-align:center">✓ Message sent successfully!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="ft">© 2026 <span>Kim Minseo</span> · Security Operations Portfolio · <span>[ ALL SYSTEMS GREEN ]</span></p>
+    <p class="ft" style="margin-top:.4rem">Monitoring Active · Last Updated: 2026.05.31</p>
+  </div>
+</footer>
+
+<script>
+/* ── MATRIX RAIN ── */
+const mc = document.getElementById('mc');
+const mx = mc.getContext('2d');
+function rsz(){mc.width=innerWidth;mc.height=innerHeight}
+rsz(); addEventListener('resize',rsz);
+const chars='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*アイウエオカキクケコ';
+let drops=[];
+function initDrops(){drops=Array.from({length:Math.floor(mc.width/14)},()=>Math.random()*mc.height/14|0)}
+initDrops(); addEventListener('resize',initDrops);
+setInterval(()=>{
+  mx.fillStyle='rgba(10,10,15,.06)';mx.fillRect(0,0,mc.width,mc.height);
+  mx.fillStyle='#00ff88';mx.font='13px Courier New';
+  drops.forEach((y,i)=>{
+    mx.fillText(chars[Math.random()*chars.length|0],i*14,y*14);
+    if(y*14>mc.height&&Math.random()>.975)drops[i]=0; else drops[i]++;
+  });
+},55);
+
+/* ── TYPING EFFECT ── */
+const lines=['Detecting Advanced Threats...','Analyzing Network Traffic...','Hunting for IOCs...','Monitoring 24/7 for you...','Building Cyber Resilience...'];
+let li=0,ci=0,del=false;
+function type(){
+  const cur=lines[li],el=document.getElementById('tt');
+  el.textContent=del?cur.slice(0,--ci):cur.slice(0,++ci);
+  if(!del&&ci===cur.length){del=true;setTimeout(type,1800)}
+  else if(del&&ci===0){del=false;li=(li+1)%lines.length;setTimeout(type,300)}
+  else setTimeout(type,del?55:75);
+}
+type();
+
+/* ── COUNTERS ── */
+function count(el,target){
+  const t0=performance.now();
+  (function tick(now){
+    const p=Math.min((now-t0)/1800,1),e=1-Math.pow(1-p,3);
+    el.textContent=Math.floor(e*target);
+    if(p<1)requestAnimationFrame(tick); else el.textContent=target;
+  })(t0);
+}
+/* ── SKILL BARS ── */
+const obs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.querySelectorAll('[data-target]').forEach(el=>count(el,+el.dataset.target));
+  e.target.querySelectorAll('.skfill').forEach(f=>{f.style.width=f.dataset.w+'%'});
+  obs.unobserve(e.target);
+}),{threshold:.25});
+document.querySelectorAll('#stats,#skills').forEach(s=>obs.observe(s));
+
+/* ── THREAT CANVAS ── */
+const tcanvas=document.getElementById('tc');
+const tx=tcanvas.getContext('2d');
+function rszt(){tcanvas.width=tcanvas.offsetWidth;tcanvas.height=280}
+rszt(); addEventListener('resize',rszt);
+class P{
+  constructor(){this.reset()}
+  reset(){
+    this.x=Math.random()*tcanvas.width; this.y=Math.random()*tcanvas.height;
+    this.vx=(Math.random()-.5)*1.2; this.vy=(Math.random()-.5)*1.2;
+    const r=Math.random();
+    this.type=r<.12?'threat':r<.28?'scan':'ok';
+    this.col=this.type==='threat'?'#ff4757':this.type==='scan'?'#ffa502':'#00ff88';
+    this.sz=this.type==='threat'?4:2; this.ph=Math.random()*Math.PI*2;
+  }
+  tick(){
+    this.x+=this.vx; this.y+=this.vy; this.ph+=.04;
+    if(this.x<0||this.x>tcanvas.width||this.y<0||this.y>tcanvas.height)this.reset();
+  }
+  draw(){
+    const g=Math.sin(this.ph)*.4+.6;
+    tx.beginPath();tx.arc(this.x,this.y,this.sz+g,0,Math.PI*2);
+    tx.fillStyle=this.col;tx.globalAlpha=.85;tx.fill();
+    if(this.type==='threat'){
+      tx.beginPath();tx.arc(this.x,this.y,this.sz+6,0,Math.PI*2);
+      tx.strokeStyle=this.col;tx.globalAlpha=.18;tx.lineWidth=1;tx.stroke();
+    }
+    tx.globalAlpha=1;
+  }
+}
+const pts=Array.from({length:70},()=>new P());
+let goff=0;
+setInterval(()=>{
+  tx.fillStyle='rgba(17,17,24,.3)';tx.fillRect(0,0,tcanvas.width,tcanvas.height);
+  goff=(goff+.4)%40;
+  tx.strokeStyle='rgba(0,255,136,.04)';tx.lineWidth=1;
+  for(let x=-40+goff;x<tcanvas.width;x+=40){tx.beginPath();tx.moveTo(x,0);tx.lineTo(x,tcanvas.height);tx.stroke()}
+  for(let y=0;y<tcanvas.height;y+=40){tx.beginPath();tx.moveTo(0,y);tx.lineTo(tcanvas.width,y);tx.stroke()}
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<75){
+        const a=(1-d/75)*.13,ht=pts[i].type==='threat'||pts[j].type==='threat';
+        tx.beginPath();tx.moveTo(pts[i].x,pts[i].y);tx.lineTo(pts[j].x,pts[j].y);
+        tx.strokeStyle=ht?`rgba(255,71,87,${a})`:`rgba(0,255,136,${a})`;
+        tx.lineWidth=1;tx.stroke();
+      }
+    }
+  }
+  pts.forEach(p=>{p.tick();p.draw()});
+},33);
+
+/* live stats */
+let b=1247,sc=89,ml=12,af=456;
+setInterval(()=>{
+  b+=Math.floor(Math.random()*3); sc+=Math.floor(Math.random()*2);
+  if(Math.random()>.96)ml++; af+=Math.floor(Math.random()*4);
+  document.getElementById('ts1').textContent=b.toLocaleString();
+  document.getElementById('ts2').textContent=sc.toLocaleString();
+  document.getElementById('ts3').textContent=ml;
+  document.getElementById('ts4').textContent=af.toLocaleString();
+},2200);
+
+/* ── TERMINAL CURSOR ── */
+let cv=true;
+setInterval(()=>{const e=document.getElementById('tcur');if(e){cv=!cv;e.style.opacity=cv?1:0}},600);
+
+/* ── NAV HIGHLIGHT ── */
+const secs=[...document.querySelectorAll('section[id]')];
+const nls=[...document.querySelectorAll('.nl a')];
+addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(scrollY>=s.offsetTop-90)cur=s.id});
+  nls.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+});
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+/* ── FORM ── */
+function sendMsg(){
+  const m=document.getElementById('fmsg');
+  m.style.display='block';
+  setTimeout(()=>m.style.display='none',3000);
+}
+</script>
+</body>
+</html>
